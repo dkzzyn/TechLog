@@ -29,10 +29,15 @@ const services = [
         <div 
           v-for="service in services" 
           :key="service.id" 
-          class="bg-background border border-gray-800 p-8 rounded-lg hover:border-primary transition group relative overflow-hidden"
+          class="bg-background border border-gray-800 p-8 rounded-lg transition group relative overflow-hidden"
           data-aos="fade-up"
           :data-aos-delay="service.id * 100"
         >
+          <!-- Animated Border -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none z-0 rounded-lg">
+            <rect x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="8" ry="8" pathLength="100" class="stroke-primary stroke-2 fill-none draw-border opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          </svg>
+
           <!-- Hover Glow -->
           <div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition duration-500"></div>
 
@@ -64,3 +69,15 @@ const services = [
     </div>
   </section>
 </template>
+
+<style scoped>
+.draw-border {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+.group:hover .draw-border {
+  stroke-dashoffset: 0;
+}
+</style>
